@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fon"
+    tools:context=".EditProductActivity">
+
+    <!-- Overlay semitransparente para mejor legibilidad -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#88000000"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- ScrollView principal -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:gravity="center_horizontal">
+
+            <!-- Logo de la empresa -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="90dp"
+                android:layout_height="90dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="45dp"
+                app:cardElevation="12dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <ImageView
+                    android:id="@+id/logoImageView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/que"
+                    android:scaleType="centerInside"
+                    android:padding="14dp" />
+            </androidx.cardview.widget.CardView>
+
+            <!-- Título con estilo moderno -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="25dp"
+                app:cardElevation="8dp"
+                app:cardBackgroundColor="#9C27B0">
+
+                <TextView
+                    android:id="@+id/tv_titulo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✏️ EDITAR PRODUCTO"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:paddingHorizontal="24dp"
+                    android:paddingVertical="12dp"
+                    android:letterSpacing="0.05" />
+            </androidx.cardview.widget.CardView>
+
+            <!-- Container principal del formulario -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="16dp"
+                app:cardBackgroundColor="#FAFAFA">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <!-- Sección Código del Producto -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔢 CÓDIGO DEL PRODUCTO"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#9C27B0"
+                        android:layout_marginBottom="12dp"
+                        android:letterSpacing="0.03" />
+
+                    <!-- Campo: Código (no editable) con diseño moderno -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="#E8EAF6">
+
+                        <TextView
+                            android:id="@+id/tvCodigo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Código: PROD-001"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#3F51B5"
+                            android:padding="16dp"
+                            android:drawableStart="@android:drawable/ic_secure"
+                            android:drawablePadding="12dp"
+                            android:gravity="center_vertical" />
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Sección Información del Producto -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📝 INFORMACIÓN DEL PRODUCTO"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#9C27B0"
+                        android:layout_marginBottom="16dp"
+                        android:letterSpacing="0.03" />
+
+                    <!-- Campo: Nombre -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="#FFFFFF">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="🏷️ Nombre del producto"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                            app:boxBackgroundColor="#FFFFFF"
+                            app:hintTextColor="#9C27B0"
+                            app:boxStrokeColor="#9C27B0"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editNombre"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textPersonName"
+                                android:textSize="16sp"
+                                android:textColor="#212121" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Campo: Descripción -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="#FFFFFF">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="📄 Descripción del producto"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                            app:boxBackgroundColor="#FFFFFF"
+                            app:hintTextColor="#9C27B0"
+                            app:boxStrokeColor="#9C27B0"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editDescripcion"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textMultiLine"
+                                android:minLines="3"
+                                android:maxLines="4"
+                                android:gravity="top"
+                                android:textSize="16sp"
+                                android:textColor="#212121" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Sección Detalles Comerciales -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💰 DETALLES COMERCIALES"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#9C27B0"
+                        android:layout_marginBottom="16dp"
+                        android:letterSpacing="0.03" />
+
+                    <!-- Fila con Stock y Precio -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="24dp">
+
+                        <!-- Campo: Stock -->
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="4dp"
+                            app:cardBackgroundColor="#FFFFFF">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="📊 Stock"
+                                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                                app:boxBackgroundColor="#FFFFFF"
+                                app:hintTextColor="#9C27B0"
+                                app:boxStrokeColor="#9C27B0"
+                                app:boxCornerRadiusTopStart="12dp"
+                                app:boxCornerRadiusTopEnd="12dp"
+                                app:boxCornerRadiusBottomStart="12dp"
+                                app:boxCornerRadiusBottomEnd="12dp">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/editStock"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:inputType="number"
+                                    android:textSize="16sp"
+                                    android:textColor="#212121" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <!-- Campo: Precio -->
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="4dp"
+                            app:cardBackgroundColor="#FFFFFF">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="💵 Precio"
+                                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                                app:boxBackgroundColor="#FFFFFF"
+                                app:hintTextColor="#9C27B0"
+                                app:boxStrokeColor="#9C27B0"
+                                app:boxCornerRadiusTopStart="12dp"
+                                app:boxCornerRadiusTopEnd="12dp"
+                                app:boxCornerRadiusBottomStart="12dp"
+                                app:boxCornerRadiusBottomEnd="12dp">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/editPrecio"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:inputType="numberDecimal"
+                                    android:textSize="16sp"
+                                    android:textColor="#212121" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+
+                    <!-- Sección de Imagen del Producto -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🖼️ IMAGEN DEL PRODUCTO"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#9C27B0"
+                        android:layout_marginBottom="16dp"
+                        android:letterSpacing="0.03" />
+
+                    <!-- Botón: Seleccionar Nueva Imagen -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="6dp"
+                        app:cardBackgroundColor="#2196F3">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSelectImage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📷 CAMBIAR IMAGEN"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:background="@android:color/transparent"
+                            android:paddingHorizontal="20dp"
+                            android:paddingVertical="12dp"
+                            android:letterSpacing="0.03"
+                            style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Vista previa de imagen actual -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="200dp"
+                        android:layout_height="200dp"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="8dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="8dp"
+                        app:cardBackgroundColor="#FFFFFF">
+
+                        <ImageView
+                            android:id="@+id/ivCurrentImage"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:background="#F5F5F5"
+                            android:contentDescription="Imagen actual del producto"
+                            android:src="@android:drawable/ic_menu_camera"
+                            android:padding="40dp" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="Imagen actual del producto"
+                        android:textSize="12sp"
+                        android:textColor="#757575"
+                        android:textStyle="italic"
+                        android:layout_marginBottom="32dp" />
+
+                    <!-- Sección Acciones -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚡ ACCIONES"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#9C27B0"
+                        android:layout_marginBottom="16dp"
+                        android:letterSpacing="0.03" />
+
+                    <!-- Botones: Guardar y Cancelar -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginBottom="8dp">
+
+                        <!-- Botón: Guardar Cambios -->
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="6dp"
+                            app:cardBackgroundColor="#4CAF50">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnGuardar"
+                                android:layout_width="match_parent"
+                                android:layout_height="60dp"
+                                android:text="✅ GUARDAR"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:background="@android:color/transparent"
+                                android:letterSpacing="0.05"
+                                style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+                        </androidx.cardview.widget.CardView>
+
+                        <!-- Botón: Cancelar -->
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="6dp"
+                            app:cardBackgroundColor="#F44336">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnCancel"
+                                android:layout_width="match_parent"
+                                android:layout_height="60dp"
+                                android:text="❌ CANCELAR"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:background="@android:color/transparent"
+                                android:letterSpacing="0.05"
+                                style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Footer con branding -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Powered by QUE © 2024"
+                android:textSize="12sp"
+                android:textColor="#B0BEC5"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!--
+    ARCHIVOS DRAWABLES NECESARIOS:
+
+    1. edit_product_background.xml (res/drawable/)
+    <?xml version="1.0" encoding="utf-8"?>
+    <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+        <item>
+            <bitmap android:src="@drawable/fon"
+                android:gravity="center"
+                android:scaleType="centerCrop" />
+        </item>
+        <item>
+            <shape>
+                <gradient
+                    android:startColor="#70000000"
+                    android:endColor="#88000000"
+                    android:angle="135" />
+            </shape>
+        </item>
+    </layer-list>
+
+    COLORES UTILIZADOS:
+    - Color primario (morado): #9C27B0 - Material Purple 500 - Distintivo para edición
+    - Azul para cambiar imagen: #2196F3 - Material Blue 500
+    - Verde para guardar: #4CAF50 - Material Green 500
+    - Rojo para cancelar: #F44336 - Material Red 500
+    - Morado para código: #3F51B5 - Material Indigo 500
+    - Fondo código: #E8EAF6 - Material Indigo 50
+    - Texto principal: #212121
+    - Fondo claro: #FAFAFA
+
+    IMÁGENES NECESARIAS:
+    - fon.jpg/png (tu imagen de fondo en res/drawable/)
+    - logo_que.png (tu logo en res/drawable/)
+    -->

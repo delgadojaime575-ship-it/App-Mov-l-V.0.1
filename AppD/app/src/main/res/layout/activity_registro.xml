@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fon">
+
+    <!-- Overlay semitransparente para mejor legibilidad -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#85000000"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- ScrollView principal -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:gravity="center_horizontal">
+
+            <!-- Logo principal de la empresa -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="60dp"
+                app:cardElevation="16dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <ImageView
+                    android:id="@+id/ivLogo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/que"
+                    android:scaleType="centerInside"
+                    android:padding="20dp"
+                    android:contentDescription="Logo de la aplicación" />
+            </androidx.cardview.widget.CardView>
+
+            <!-- Título con estilo moderno -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                app:cardCornerRadius="25dp"
+                app:cardElevation="8dp"
+                app:cardBackgroundColor="#E91E63">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="👤 CREAR CUENTA"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:paddingHorizontal="28dp"
+                    android:paddingVertical="14dp"
+                    android:letterSpacing="0.05" />
+            </androidx.cardview.widget.CardView>
+
+            <!-- Container principal del formulario -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="16dp"
+                app:cardBackgroundColor="#FAFAFA">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <!-- Sección Información Personal -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📋 INFORMACIÓN PERSONAL"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#E91E63"
+                        android:layout_marginBottom="16dp"
+                        android:letterSpacing="0.03" />
+
+                    <!-- Campo: Nombre -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="#FFFFFF">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="👤 Nombre"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                            app:boxBackgroundColor="#FFFFFF"
+                            app:hintTextColor="#E91E63"
+                            app:boxStrokeColor="#E91E63"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etNombre"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textPersonName"
+                                android:textColor="#212121"
+                                android:textSize="16sp"
+                                android:importantForAutofill="yes" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Campo: Apellidos -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="#FFFFFF">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="👨‍👩‍👧‍👦 Apellidos"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                            app:boxBackgroundColor="#FFFFFF"
+                            app:hintTextColor="#E91E63"
+                            app:boxStrokeColor="#E91E63"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etApellidos"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textPersonName"
+                                android:textColor="#212121"
+                                android:textSize="16sp"
+                                android:importantForAutofill="yes" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Campo: Domicilio -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="#FFFFFF">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="🏠 Domicilio"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                            app:boxBackgroundColor="#FFFFFF"
+                            app:hintTextColor="#E91E63"
+                            app:boxStrokeColor="#E91E63"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etDomicilio"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textPostalAddress"
+                                android:textColor="#212121"
+                                android:textSize="16sp"
+                                android:importantForAutofill="yes" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Sección Contacto -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📞 INFORMACIÓN DE CONTACTO"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#E91E63"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"
+                        android:letterSpacing="0.03" />
+
+                    <!-- Campo: Teléfono -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="#FFFFFF">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="📱 Teléfono"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                            app:boxBackgroundColor="#FFFFFF"
+                            app:hintTextColor="#E91E63"
+                            app:boxStrokeColor="#E91E63"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etTelefono"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="phone"
+                                android:textColor="#212121"
+                                android:textSize="16sp"
+                                android:importantForAutofill="yes" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Campo: Correo Electrónico -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="#FFFFFF">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="📧 Correo Electrónico"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                            app:boxBackgroundColor="#FFFFFF"
+                            app:hintTextColor="#E91E63"
+                            app:boxStrokeColor="#E91E63"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etCorreo"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textEmailAddress"
+                                android:textColor="#212121"
+                                android:textSize="16sp"
+                                android:importantForAutofill="yes" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Sección Seguridad -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔐 SEGURIDAD DE LA CUENTA"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#E91E63"
+                        android:layout_marginBottom="16dp"
+                        android:letterSpacing="0.03" />
+
+                    <!-- Campo: Contraseña -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="32dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="#FFFFFF">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="🔒 Contraseña"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                            app:boxBackgroundColor="#FFFFFF"
+                            app:hintTextColor="#E91E63"
+                            app:boxStrokeColor="#E91E63"
+                            app:passwordToggleEnabled="true"
+                            app:passwordToggleTint="#E91E63"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etPassword"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textPassword"
+                                android:textColor="#212121"
+                                android:textSize="16sp"
+                                android:importantForAutofill="yes" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Sección Acciones -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚡ ACCIONES"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#E91E63"
+                        android:layout_marginBottom="16dp"
+                        android:letterSpacing="0.03" />
+
+                    <!-- Botón: Registrar Usuario -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="8dp"
+                        app:cardBackgroundColor="#4CAF50">
+
+                        <Button
+                            android:id="@+id/btnRegistrar"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:text="✅ CREAR MI CUENTA"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFFFFF"
+                            android:background="@android:color/transparent"
+                            android:letterSpacing="0.05" />
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Botón: Volver -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="8dp"
+                        app:cardBackgroundColor="#607D8B">
+
+                        <Button
+                            android:id="@+id/btnVolver"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:text="🔙 VOLVER AL INICIO"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFFFFF"
+                            android:background="@android:color/transparent"
+                            android:letterSpacing="0.05" />
+                    </androidx.cardview.widget.CardView>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Footer con branding -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="¡Únete a la familia QUE! © 2024"
+                android:textSize="12sp"
+                android:textColor="#B0BEC5"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!--
+    ARCHIVOS DRAWABLES NECESARIOS:
+
+    1. register_background.xml (res/drawable/)
+    <?xml version="1.0" encoding="utf-8"?>
+    <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+        <item>
+            <bitmap android:src="@drawable/fon"
+                android:gravity="center"
+                android:scaleType="centerCrop" />
+        </item>
+        <item>
+            <shape>
+                <gradient
+                    android:startColor="#70000000"
+                    android:endColor="#85000000"
+                    android:angle="45" />
+            </shape>
+        </item>
+    </layer-list>
+
+    2. input_background.xml (res/drawable/) - Para compatibilidad si es necesario
+    <?xml version="1.0" encoding="utf-8"?>
+    <shape xmlns:android="http://schemas.android.com/apk/res/android"
+        android:shape="rectangle">
+        <solid android:color="#FFFFFF" />
+        <corners android:radius="12dp" />
+        <stroke
+            android:width="1dp"
+            android:color="#E91E63" />
+    </shape>
+
+    COLORES UTILIZADOS:
+    - Color primario (rosa): #E91E63 - Material Pink 500 - Distintivo para registro
+    - Verde para registrar: #4CAF50 - Material Green 500
+    - Gris azulado para volver: #607D8B - Material Blue Grey 500
+    - Texto principal: #212121
+    - Fondo claro: #FAFAFA
+    - Blanco: #FFFFFF
+
+    IMÁGENES NECESARIAS:
+    - fon.jpg/png (tu imagen de fondo en res/drawable/)
+    - que.png (tu logo principal en res/drawable/)
+
+    STRINGS COMPATIBLES:
+    Si quieres mantener los strings originales, estos son los valores:
+    - @string/registro_titulo = "CREAR CUENTA"
+    - @string/nombre_hint = "Nombre"
+    - @string/apellidos_hint = "Apellidos"
+    - @string/domicilio_hint = "Domicilio"
+    - @string/telefono_hint = "Teléfono"
+    - @string/correo_hint = "Correo Electrónico"
+    - @string/password_hint = "Contraseña"
+    - @string/registrar = "CREAR MI CUENTA"
+    -->
