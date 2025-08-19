@@ -1,0 +1,27 @@
+### Android Studio ###
+.gradle/
+.idea/
+*.iml
+/local.properties
+/.settings/
+/build/
+/captures/
+/app/build/
+/app/.cxx/
+.cxx/
+/externalNativeBuild/
+output.json
+
+### Logs ###
+*.log
+
+### PHP / htdocs ###
+vendor/
+node_modules/
+*.log
+.env
+
+### Sistema ###
+Thumbs.db
+Desktop.ini
+.DS_Store
